@@ -1,0 +1,9 @@
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+sqlalchemy==2.0.41
+psycopg[binary]==3.2.9
+httpx==0.28.1
+pydantic==2.11.7
+pydantic-settings==2.10.1
+langgraph
+mlflow-skinny==2.22.0

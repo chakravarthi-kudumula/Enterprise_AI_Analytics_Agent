@@ -1,0 +1,74 @@
+{
+  "tables": {
+    "campaigns": {
+      "purpose": "Stores campaign-level reference data such as name, channel, schedule, and budget.",
+      "primary_grain": "one row per campaign",
+      "joins": [
+        {
+          "to_table": "daily_performance",
+          "on": "campaigns.campaign_id = daily_performance.campaign_id"
+        }
+      ]
+    },
+    "daily_performance": {
+      "purpose": "Stores daily campaign delivery and engagement performance metrics.",
+      "primary_grain": "one row per campaign per day",
+      "joins": [
+        {
+          "to_table": "campaigns",
+          "on": "daily_performance.campaign_id = campaigns.campaign_id"
+        }
+      ]
+    }
+  },
+  "columns": {
+    "campaigns.campaign_id": {
+      "meaning": "Unique identifier for a campaign."
+    },
+    "campaigns.campaign_name": {
+      "meaning": "Business-facing campaign name."
+    },
+    "campaigns.channel": {
+      "meaning": "Marketing channel used to run the campaign."
+    },
+    "daily_performance.performance_date": {
+      "meaning": "Date for the performance snapshot."
+    },
+    "daily_performance.impressions": {
+      "meaning": "Total number of ad impressions served."
+    },
+    "daily_performance.clicks": {
+      "meaning": "Total number of clicks generated."
+    },
+    "daily_performance.conversions": {
+      "meaning": "Total number of tracked conversions."
+    },
+    "daily_performance.spend": {
+      "meaning": "Total advertising spend for the row."
+    }
+  },
+  "metrics": {
+    "ctr": {
+      "definition": "Click-through rate",
+      "formula": "SUM(clicks) / NULLIF(SUM(impressions), 0)",
+      "tables": [
+        "daily_performance"
+      ]
+    },
+    "conversion_rate": {
+      "definition": "Conversion rate",
+      "formula": "SUM(conversions) / NULLIF(SUM(clicks), 0)",
+      "tables": [
+        "daily_performance"
+      ]
+    }
+  },
+  "synonyms": {
+    "click rate": "ctr",
+    "click-through rate": "ctr",
+    "ad performance": "daily_performance",
+    "campaign performance": "daily_performance",
+    "campaign": "campaigns.campaign_name",
+    "date": "daily_performance.performance_date"
+  }
+}

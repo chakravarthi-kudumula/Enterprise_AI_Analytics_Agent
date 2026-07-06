@@ -1,0 +1,9 @@
+EAI/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.env
+.DS_Store
+*.pyc
+backend/data/
+.streamlit/
